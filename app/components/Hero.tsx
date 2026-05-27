@@ -12,7 +12,7 @@ export default function Hero() {
       {/* Decorative vertical lines for architectural design feel */}
       <div className="absolute inset-y-0 left-1/2 w-[1px] bg-warm-beige/25 hidden md:block" />
 
-      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full pt-28 pb-16 md:py-0 flex flex-col md:flex-row items-center justify-between gap-12 lg:gap-16">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 w-full pt-28 pb-16 md:py-0 flex flex-col-reverse md:flex-row items-center justify-between gap-12 lg:gap-16">
 
         {/* Left Column: Typography & CTAs */}
         <div className="w-full md:w-1/2 flex flex-col items-start justify-center z-10">
