@@ -15,9 +15,32 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://saerahmeubel.com"),
   title: "Saerah Meubel | Furnitur Kayu Jati & Kustom Jepara",
   description: "Produsen furnitur kayu jati dan mahoni kualitas ekspor. Melayani pembuatan furnitur kustom dengan sentuhan pengrajin handal Jepara untuk mempercantik hunian Anda.",
   keywords: ["meubel jepara", "furnitur jati", "furniture kustom", "saerah meubel", "meja jati", "kursi jepara"],
+  openGraph: {
+    title: "Saerah Meubel | Furnitur Kayu Jati & Kustom Jepara",
+    description: "Produsen furnitur kayu jati dan mahoni kualitas ekspor. Melayani pembuatan furnitur kustom dengan sentuhan pengrajin handal Jepara untuk mempercantik hunian Anda.",
+    url: "https://saerahmeubel.com",
+    siteName: "Saerah Meubel",
+    images: [
+      {
+        url: "/saerah.jpeg",
+        width: 1200,
+        height: 630,
+        alt: "Saerah Meubel Showroom",
+      },
+    ],
+    locale: "id_ID",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Saerah Meubel | Furnitur Kayu Jati & Kustom Jepara",
+    description: "Produsen furnitur kayu jati dan mahoni kualitas ekspor. Melayani pembuatan furnitur kustom dengan sentuhan pengrajin handal Jepara untuk mempercantik hunian Anda.",
+    images: ["/saerah.jpeg"],
+  },
 };
 
 export default function RootLayout({
@@ -31,7 +54,7 @@ export default function RootLayout({
       className={`${cormorantGaramond.variable} ${plusJakartaSans.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-cream-bg text-charcoal-dark dark:bg-zinc-950 dark:text-zinc-50">{children}</body>
+      <body className="min-h-full flex flex-col bg-cream-bg text-charcoal-dark">{children}</body>
     </html>
   );
 }
