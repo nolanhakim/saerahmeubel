@@ -1,88 +1,51 @@
 "use client";
-
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { ShieldCheck, Hammer, Palette, Truck } from "lucide-react";
+import { gsap, useGSAP } from "../lib/gsap";
 
 const features = [
-  {
-    num: "01",
-    title: "Bahan Kayu Pilihan",
-    desc: "Kami menyeleksi langsung kayu jati dan mahoni pilihan berkualitas tinggi secara legal dari perhutani tua, diproses melalui pengeringan kiln-dry menyeluruh.",
-  },
-  {
-    num: "02",
-    title: "Pengrajin Handal",
-    desc: "Dikerjakan langsung oleh tangan-tangan terampil pemahat dan tukang kayu jepara dengan keahlian presisi tradisional yang telah teruji generasi.",
-  },
-  {
-    num: "03",
-    title: "Desain Kustom Bebas",
-    desc: "Sesuaikan ukuran, warna finishing (satin, gloss, matte), hingga pilihan material penunjang. Kami mewujudkan konsep spesifik sesuai sketsa Anda.",
-  },
-  {
-    num: "04",
-    title: "Pengiriman Aman &amp; Bergaransi",
-    desc: "Pengiriman berpalet kayu kokoh menggunakan armada logistik berpengalaman dengan jaminan ganti baru jika terjadi kerusakan di jalan.",
-  },
+  { num: "01", title: "Bahan Kayu Pilihan", desc: "Jati & mahoni legal perhutani tua, kiln-dry menyeluruh.", Icon: ShieldCheck },
+  { num: "02", title: "Pengrajin Handal", desc: "Pemahat & tukang Jepara presisi tradisional turun-temurun.", Icon: Hammer },
+  { num: "03", title: "Desain Kustom Bebas", desc: "Ukuran, finishing satin/gloss/matte, material penunjang bebas.", Icon: Palette },
+  { num: "04", title: "Pengiriman Aman & Bergaransi", desc: "Palet kayu kokoh, logistik berpengalaman, ganti baru jika rusak.", Icon: Truck },
 ];
 
 export default function WhyChooseUs() {
+  const ref = useRef<HTMLElement>(null);
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".why-left > *", { y: 16, autoAlpha: 0, duration: 0.6, stagger: 0.07, ease: "power2.out", scrollTrigger: { trigger: ref.current, start: "top 80%" } });
+      gsap.from(".why-item", { y: 18, autoAlpha: 0, duration: 0.5, stagger: 0.07, ease: "power2.out", scrollTrigger: { trigger: ".why-list", start: "top 82%" } });
+    });
+    return () => mm.revert();
+  }, { scope: ref });
+
   return (
-    <section id="why-choose-us" className="py-28 bg-cream-bg">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-          
-          {/* Left Column (5 Columns) - Bold Title and intro */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-100px" }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex flex-col justify-start"
-          >
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-wood-primary mb-4 block">
-              Keunggulan Kami
-            </span>
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5.5xl font-light tracking-tight text-charcoal-dark leading-tight mb-6">
-              Menjaga Nilai <br />
-              di Setiap <span className="font-semibold italic text-wood-primary">Detail Proses.</span>
-            </h2>
-            <p className="text-zinc-600 font-light leading-relaxed text-sm max-w-sm">
-              Komitmen kami tidak hanya membangun furnitur, tetapi juga memberikan karya seni yang
-              bernilai tinggi sebagai investasi jangka panjang di hunian Anda.
-            </p>
-          </motion.div>
-
-          {/* Right Column (7 Columns) - Vertical List with Serif Numbers */}
-          <div className="lg:col-span-7 space-y-12">
-            {features.map((item, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, x: 30 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.7, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                className="grid grid-cols-1 sm:grid-cols-12 gap-4 pb-10 border-b border-zinc-200 last:border-b-0 last:pb-0"
-              >
-                {/* Number */}
-                <div className="sm:col-span-2">
-                  <span className="font-serif text-4xl sm:text-5xl font-light text-wood-primary/40">
-                    {item.num}
-                  </span>
+    <section ref={ref} id="why-choose-us" className="py-20 lg:py-28 bg-cream-bg border-t border-warm-beige/70">
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12">
+          <div className="why-left lg:col-span-5">
+            <span className="inline-flex text-[11px] font-bold uppercase tracking-[0.18em] text-wood-primary bg-white border border-warm-beige rounded-full px-3 py-1">Keunggulan Kami</span>
+            <h2 className="mt-4 font-serif text-[clamp(1.9rem,4vw,3rem)] font-light tracking-[-0.03em] leading-[1.05] text-charcoal-dark">Menjaga nilai<br />di setiap <em className="font-semibold text-wood-primary">detail proses.</em></h2>
+            <p className="mt-4 text-sm leading-relaxed text-charcoal-dark/60 font-light max-w-[36ch]">Bukan sekadar furnitur — karya seni bernilai investasi jangka panjang untuk hunian Anda.</p>
+            <div className="mt-6 hidden lg:block h-px bg-warm-beige" />
+            <div className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-charcoal-dark/60">
+              <span className="w-2 h-2 rounded-full bg-wood-primary" /> Workshop Jepara · finishing premium
+            </div>
+          </div>
+          <div className="why-list lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            {features.map((f) => (
+              <div key={f.num} className="why-item group rounded-[20px] bg-white border border-warm-beige p-6 hover:shadow-[0_12px_32px_rgba(23,20,18,0.08)] hover:border-charcoal-dark/10 transition-all">
+                <div className="flex items-start justify-between gap-4">
+                  <span className="w-9 h-9 grid place-items-center rounded-full bg-parchment border border-warm-beige text-wood-primary"><f.Icon className="w-4 h-4" /></span>
+                  <span className="font-serif text-3xl font-light tracking-tight text-wood-primary/20 group-hover:text-wood-primary/30 transition-colors">{f.num}</span>
                 </div>
-
-                {/* Details */}
-                <div className="sm:col-span-10">
-                  <h3 className="font-serif text-lg font-bold text-charcoal-dark mb-3">
-                    {item.title}
-                  </h3>
-                  <p className="text-zinc-650 text-xs font-light leading-relaxed">
-                    {item.desc}
-                  </p>
-                </div>
-              </motion.div>
+                <h3 className="mt-4 font-serif text-[16px] font-bold tracking-tight text-charcoal-dark">{f.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-charcoal-dark/60">{f.desc}</p>
+              </div>
             ))}
           </div>
-
         </div>
       </div>
     </section>

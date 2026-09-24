@@ -1,86 +1,47 @@
 "use client";
-
-import { motion } from "framer-motion";
-import { Star } from "lucide-react";
+import { useRef } from "react";
+import { Star, Quote } from "lucide-react";
+import { gsap, useGSAP } from "../lib/gsap";
 
 const testimonials = [
-  {
-    name: "Ibu R. K.",
-    location: "Jakarta",
-    review:
-      "Sangat puas dengan set meja makan Nusantara dari Saerah Meubel. Serat jati alaminya sangat indah dan pengerjaan sambungan kayunya luar biasa rapi. Benar-benar solid, kokoh, dan tebal. Meja ini menjadi pusat perhatian di rumah kami!",
-    rating: 5,
-  },
-  {
-    name: "Bpk. H. W.",
-    location: "Surabaya",
-    review:
-      "Pesan sofa jati kustom secara online. Komunikasi tim Saerah sangat kooperatif, mulai dari penentuan sketsa ukuran, pilihan kain linen, hingga foto update proses pengerjaan dikirim berkala. Pengiriman ke Surabaya aman dengan packing palet kayu.",
-    rating: 5,
-  },
-  {
-    name: "Ibu M. K.",
-    location: "Semarang",
-    review:
-      "Kamar set jati minimalisnya sangat cantik dan kokoh. Finishing satin-nya sangat halus dan merata. Harganya sangat kompetitif dibandingkan toko furnitur retail mall besar, namun kualitas material kayunya jauh lebih solid.",
-    rating: 5,
-  },
+  { name: "Ibu R. K.", loc: "Jakarta", review: "Serat jati alaminya indah, sambungan rapi, solid tebal. Jadi pusat perhatian di rumah!" },
+  { name: "Bpk. H. W.", loc: "Surabaya", review: "Komunikasi kooperatif — sketsa, kain linen, foto progress berkala. Packing palet kayu aman." },
+  { name: "Ibu M. K.", loc: "Semarang", review: "Kamar set minimalis cantik kokoh, finishing satin halus. Harga kompetitif, kualitas jauh di atas retail mall." },
 ];
 
 export default function Testimonials() {
+  const ref = useRef<HTMLElement>(null);
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".testi-head > *", { y: 14, autoAlpha: 0, duration: 0.55, stagger: 0.06, scrollTrigger: { trigger: ref.current, start: "top 82%" } });
+      gsap.from(".testi-card", { y: 18, autoAlpha: 0, duration: 0.5, stagger: 0.08, ease: "power2.out", scrollTrigger: { trigger: ".testi-grid", start: "top 84%" } });
+    });
+    return () => mm.revert();
+  }, { scope: ref });
+
   return (
-    <section id="testimonials" className="py-28 bg-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Header */}
-        <div className="text-left max-w-3xl mb-20">
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-wood-primary mb-4 block">
-            Ulasan Pelanggan
-          </span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5.5xl font-light tracking-tight text-charcoal-dark leading-tight">
-            Ulasan Jujur dari <br />
-            Rumah Pelanggan Kami.
-          </h2>
-          <p className="text-zinc-550 font-light leading-relaxed mt-6 max-w-xl text-sm">
-            Kepuasan pelanggan adalah prioritas utama dan tolok ukur kesuksesan pertukangan kami.
-            Berikut adalah ulasan dari beberapa pembeli kami.
-          </p>
+    <section ref={ref} id="testimonials" className="py-20 lg:py-28 bg-white">
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+        <div className="testi-head flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="inline-flex text-[11px] font-bold uppercase tracking-[0.18em] text-wood-primary bg-parchment border border-warm-beige rounded-full px-3 py-1">Ulasan Pelanggan</span>
+            <h2 className="mt-4 font-serif text-[clamp(1.9rem,4vw,3rem)] font-light tracking-[-0.03em] leading-[1.05] text-charcoal-dark">Ulasan jujur dari<br />rumah pelanggan kami.</h2>
+          </div>
+          <p className="max-w-[36ch] text-sm leading-relaxed text-charcoal-dark/60 font-light">Kepuasan pelanggan adalah tolok ukur pertukangan kami.</p>
         </div>
 
-        {/* Testimonials Grid (Minimalist Quote Columns - no card frames) */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-          {testimonials.map((item, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.8, delay: idx * 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col justify-between md:border-l md:border-zinc-200 md:pl-8 first:border-l-0 first:pl-0"
-            >
-              <div>
-                {/* Minimal Stars Rating */}
-                <div className="flex gap-0.5 mb-6 text-amber-gold">
-                  {[...Array(item.rating)].map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-current" />
-                  ))}
-                </div>
-
-                {/* Review Text */}
-                <p className="text-zinc-650 text-sm font-light leading-relaxed italic mb-8">
-                  &ldquo;{item.review}&rdquo;
-                </p>
+        <div className="testi-grid grid md:grid-cols-3 gap-5 lg:gap-6">
+          {testimonials.map((t) => (
+            <div key={t.name} className="testi-card relative rounded-[20px] bg-cream-bg border border-warm-beige p-6 flex flex-col">
+              <Quote className="w-7 h-7 text-wood-primary/20" />
+              <div className="mt-4 flex gap-0.5 text-amber-gold">{Array.from({ length: 5 }).map((_, i) => (<Star key={i} className="w-3.5 h-3.5 fill-current" />))}</div>
+              <p className="mt-4 text-[14px] leading-relaxed text-charcoal-dark/75 flex-1">“{t.review}”</p>
+              <div className="mt-6 pt-4 border-t border-warm-beige flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full bg-charcoal-dark text-white grid place-items-center text-xs font-bold">{t.name.slice(0, 2).toUpperCase()}</div>
+                <div><div className="text-sm font-semibold text-charcoal-dark">{t.name}</div><div className="text-[11px] tracking-wide text-charcoal-dark/45">{t.loc}</div></div>
               </div>
-
-              {/* Client Info */}
-              <div className="pt-4 border-t border-zinc-150">
-                <h4 className="font-serif text-sm font-bold text-charcoal-dark">
-                  {item.name}
-                </h4>
-                <p className="text-[10px] uppercase tracking-widest text-zinc-450 mt-1">
-                  {item.location}
-                </p>
-              </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

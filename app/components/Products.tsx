@@ -1,392 +1,110 @@
 "use client";
-
-import { useState } from "react";
+import { useState, useRef } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
-import { Search, ShoppingBag, X, Check } from "lucide-react";
+import { Search, X, Check, ArrowUpRight, ShoppingBag } from "lucide-react";
+import { gsap, useGSAP } from "../lib/gsap";
 
-interface Product {
-  id: number;
-  name: string;
-  category: string;
-  image: string;
-  wood: string;
-  finishing: string;
-  size: string;
-  desc: string;
-  features: string[];
-}
-
+interface Product { id: number; name: string; category: string; image: string; wood: string; finishing: string; size: string; desc: string; features: string[]; }
 const productsData: Product[] = [
-  {
-    id: 1,
-    name: "Kursi Jati Jok Biru",
-    category: "Kursi & Sofa",
-    image: "/kursi.jpeg",
-    wood: "Kayu Jati Pilihan",
-    finishing: "Natural Gloss Polished",
-    size: "Kursi Makan / Tamu Standar",
-    desc: "Kursi kayu jati solid dengan dudukan busa jok kain biru yang elegan. Sangat nyaman untuk kursi makan maupun kursi tamu formal.",
-    features: [
-      "Rangka kayu jati tua kokoh tahan rayap",
-      "Dudukan jok busa tebal dibalut kain biru",
-      "Senderan punggung melengkung ergonomis",
-      "Konstruksi purus dengan sambungan lem kayu kuat",
-    ],
-  },
-  {
-    id: 2,
-    name: "Kursi Bangku Jati Teras",
-    category: "Kursi & Sofa",
-    image: "/kursi2.jpeg",
-    wood: "Kayu Jati Pilihan",
-    finishing: "Natural High-Gloss Teak Oil",
-    size: "150 x 60 x 85 cm",
-    desc: "Set bangku teras panjang berbahan kayu jati solid dengan finishing gloss tinggi yang menonjolkan serat kayu asli. Cocok untuk teras rumah atau ruang tunggu.",
-    features: [
-      "Finishing tahan cuaca luar ruangan",
-      "Desain sandaran jari-jari klasik yang elegan",
-      "Kayu jati tebal dan kokoh tahan beban berat",
-      "Sisi kayu diampelas halus melengkung aman",
-    ],
-  },
-  {
-    id: 3,
-    name: "Lemari Ukir Bambu",
-    category: "Lemari & Kabinet",
-    image: "/lemari.jpeg",
-    wood: "Kayu Jati Pilihan",
-    finishing: "Natural Satin Wood Varnish",
-    size: "120 x 55 x 200 cm",
-    desc: "Lemari pakaian 2 pintu dengan ukiran motif bambu khas pengrajin handal di satu sisi pintu dan cermin panjang di sisi lainnya. Dilengkapi laci bawah.",
-    features: [
-      "Ukiran bambu tradisional yang detail dan berseni",
-      "Cermin pintu panjang terintegrasi langsung",
-      "Gantungan baju dan sekat rak pakaian lapang",
-      "Kunci pengaman kuningan di setiap pintu",
-    ],
-  },
-  {
-    id: 4,
-    name: "Lemari Minimalis Klasik",
-    category: "Lemari & Kabinet",
-    image: "/lemari2.jpeg",
-    wood: "Kayu Jati Pilihan",
-    finishing: "Natural Melamine Satin",
-    size: "115 x 50 x 190 cm",
-    desc: "Lemari 2 pintu dengan panel kayu jati polos minimalis berbentuk lengkungan atas yang klasik. Memberikan kesan bersih, awet, dan serbaguna.",
-    features: [
-      "Desain panel kayu jati solid tebal",
-      "Warna natural hangat menonjolkan serat jati alami",
-      "Dilengkapi kunci keamanan pada kedua pintu",
-      "Konstruksi paten kokoh tidak goyah",
-    ],
-  },
-  {
-    id: 5,
-    name: "Meja Konsol & Rak",
-    category: "Meja & Konsol",
-    image: "/meja.jpeg",
-    wood: "Kayu Jati Pilihan",
-    finishing: "Natural Raw/Satin Finish",
-    size: "120 x 40 x 75 cm",
-    desc: "Meja konsol minimalis dengan rak kisi-kisi (slatted shelf) di bagian bawah. Sangat cocok sebagai meja pajangan di ruang tamu, meja kerja, maupun rak penyimpanan serbaguna.",
-    features: [
-      "Desain minimalis modern dengan kaki kokoh",
-      "Rak kisi bawah untuk sirkulasi udara baik",
-      "Sempurna untuk area entryway atau ruang kerja",
-      "Tersedia opsi pemesanan mentahan (unfinished)",
-    ],
-  },
-  {
-    id: 6,
-    name: "Kursi Stool Dingklik Bulat",
-    category: "Kustom & Stool",
-    image: "/kustom3.jpeg",
-    wood: "Kayu Jati & Mahoni Pilihan",
-    finishing: "Natural Smooth Varnish / Unfinished",
-    size: "Diameter 30 cm, Tinggi 45 cm",
-    desc: "Kursi stool dingklik bulat minimalis yang ringan namun sangat kuat. Sangat populer digunakan untuk kursi warung, kursi santai teras, maupun kebutuhan kafe.",
-    features: [
-      "Dudukan kayu tebal utuh tanpa sambungan tipis",
-      "Konstruksi kaki miring (flared legs) ekstra stabil",
-      "Ringkas dan mudah dipindahkan ke mana saja",
-      "Sambungan pasak kayu tradisional tanpa paku menonjol",
-    ],
-  },
-  {
-    id: 7,
-    name: "Rak Sudut Jati Melengkung",
-    category: "Kustom & Stool",
-    image: "/kustom2.jpeg",
-    wood: "Kayu Jati Pilihan",
-    finishing: "Natural High-Gloss Melamine",
-    size: "45 x 45 x 120 cm",
-    desc: "Rak sudut kayu jati dengan 4 tingkat melengkung (corner shelf). Memanfaatkan sudut ruangan secara maksimal untuk menaruh hiasan, tanaman hias, atau buku.",
-    features: [
-      "Desain sudut melengkung manis menghemat tempat",
-      "Finishing kilap halus mudah dibersihkan",
-      "Tiap rak mampu menahan beban pot/buku yang berat",
-      "Kaki rak kokoh menempel stabil di sudut dinding",
-    ],
-  },
-  {
-    id: 8,
-    name: "Set Meja Kursi Belajar",
-    category: "Kustom & Stool",
-    image: "/kustom.jpeg",
-    wood: "Kayu Akasia & Jati Pilihan",
-    finishing: "Semi-Gloss Wood Varnish",
-    size: "Meja: 60 x 50 x 75 cm, Kursi Standar",
-    desc: "Paket kustom meja dan kursi sekolah/belajar dari kayu keras pilihan. Dibuat massal dengan kekuatan tinggi untuk pemakaian jangka panjang di instansi pendidikan atau ruang belajar anak.",
-    features: [
-      "Konstruksi super kuat tahan benturan harian",
-      "Laci meja lapang untuk menaruh buku & alat tulis",
-      "Sandaran kursi kokoh tegak ergonomis untuk belajar",
-      "Harga khusus untuk pemesanan proyek sekolah/instansi",
-    ],
-  },
+  { id: 1, name: "Kursi Jati Jok Biru", category: "Kursi & Sofa", image: "/kursi.jpeg", wood: "Kayu Jati Pilihan", finishing: "Natural Gloss Polished", size: "Kursi Makan / Tamu Standar", desc: "Kursi kayu jati solid dengan dudukan busa jok kain biru yang elegan.", features: ["Rangka kayu jati tua kokoh", "Jok busa tebal kain biru", "Senderan ergonomis", "Konstruksi purus"] },
+  { id: 2, name: "Kursi Bangku Jati Teras", category: "Kursi & Sofa", image: "/kursi2.jpeg", wood: "Kayu Jati Pilihan", finishing: "Natural High-Gloss Teak Oil", size: "150 x 60 x 85 cm", desc: "Bangku teras panjang jati solid gloss tinggi, serat alami menonjol.", features: ["Finishing tahan cuaca", "Sandaran jari-jari klasik", "Kayu tebal tahan beban", "Ampelas halus"] },
+  { id: 3, name: "Lemari Ukir Bambu", category: "Lemari & Kabinet", image: "/lemari.jpeg", wood: "Kayu Jati Pilihan", finishing: "Natural Satin Wood Varnish", size: "120 x 55 x 200 cm", desc: "Lemari 2 pintu ukir bambu + cermin panjang, laci bawah.", features: ["Ukiran bambu detail", "Cermin terintegrasi", "Sekat lapang", "Kunci kuningan"] },
+  { id: 4, name: "Lemari Minimalis Klasik", category: "Lemari & Kabinet", image: "/lemari2.jpeg", wood: "Kayu Jati Pilihan", finishing: "Natural Melamine Satin", size: "115 x 50 x 190 cm", desc: "Lemari 2 pintu panel lengkung klasik, bersih dan awet.", features: ["Panel kayu tebal", "Serat alami hangat", "Kunci keamanan", "Konstruksi kokoh"] },
+  { id: 5, name: "Meja Konsol & Rak", category: "Meja & Konsol", image: "/meja.jpeg", wood: "Kayu Jati Pilihan", finishing: "Natural Raw/Satin", size: "120 x 40 x 75 cm", desc: "Konsol minimalis rak kisi bawah — pajangan, kerja, atau storage.", features: ["Kaki kokoh", "Rak kisi sirkulasi baik", "Entryway / kerja", "Opsi unfinished"] },
+  { id: 6, name: "Kursi Stool Dingklik Bulat", category: "Kustom & Stool", image: "/kustom3.jpeg", wood: "Kayu Jati & Mahoni", finishing: "Natural Smooth Varnish", size: "Ø 30 cm, T 45 cm", desc: "Stool bulat ringan kuat — warung, teras, kafe.", features: ["Dudukan utuh tebal", "Kaki miring stabil", "Ringkas portable", "Pasak kayu"] },
+  { id: 7, name: "Rak Sudut Jati Melengkung", category: "Kustom & Stool", image: "/kustom2.jpeg", wood: "Kayu Jati Pilihan", finishing: "Natural High-Gloss Melamine", size: "45 x 45 x 120 cm", desc: "Rak sudut 4 tingkat melengkung — hiasan, tanaman, buku.", features: ["Hemat tempat", "Kilap mudah dibersihkan", "Tahan beban berat", "Stabil di sudut"] },
+  { id: 8, name: "Set Meja Kursi Belajar", category: "Kustom & Stool", image: "/kustom.jpeg", wood: "Kayu Akasia & Jati", finishing: "Semi-Gloss Varnish", size: "Meja 60×50×75 cm", desc: "Paket meja+kursi sekolah kuat — laci lapang, sandaran ergonomis.", features: ["Tahan benturan", "Laci lapang", "Ergonomis", "Harga proyek"] },
 ];
-
-const categories = ["Semua", "Kursi & Sofa", "Lemari & Kabinet", "Meja & Konsol", "Kustom & Stool"];
+const cats = ["Semua", "Kursi & Sofa", "Lemari & Kabinet", "Meja & Konsol", "Kustom & Stool"];
 
 export default function Products() {
-  const [selectedCategory, setSelectedCategory] = useState("Semua");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [cat, setCat] = useState("Semua");
+  const [q, setQ] = useState("");
+  const [selected, setSelected] = useState<Product | null>(null);
+  const ref = useRef<HTMLElement>(null);
+  const filtered = productsData.filter((p) => (cat === "Semua" || p.category === cat) && p.name.toLowerCase().includes(q.toLowerCase()));
 
-  const filteredProducts = productsData.filter((product) => {
-    const matchesCategory =
-      selectedCategory === "Semua" || product.category === selectedCategory;
-    const matchesSearch = product.name
-      .toLowerCase()
-      .includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".prod-head > *", { y: 14, autoAlpha: 0, duration: 0.55, stagger: 0.06, ease: "power2.out", scrollTrigger: { trigger: ref.current, start: "top 82%" } });
+    });
+    return () => mm.revert();
+  }, { scope: ref });
+
+  useGSAP(() => {
+    if (!selected) return;
+    gsap.fromTo(".prod-modal", { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: "power3.out" });
+  }, { dependencies: [selected] });
 
   return (
-    <section id="products" className="py-28 bg-white">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Header */}
-        <div className="text-left max-w-3xl mb-20">
-          <span className="text-xs font-bold uppercase tracking-[0.25em] text-wood-primary mb-4 block">
-            Katalog Produk
-          </span>
-          <h2 className="font-serif text-3xl md:text-4xl lg:text-5.5xl font-light tracking-tight text-charcoal-dark leading-tight">
-            Karya Pilihan dari <br />
-            Workshop Kami.
-          </h2>
-          <p className="text-zinc-550 font-light leading-relaxed mt-6 max-w-xl text-sm">
-            Jelajahi portofolio furnitur standar pilihan kami. Kami juga melayani kustomisasi
-            ukuran, jenis kayu, warna finishing, serta material penunjang sesuai keinginan Anda.
-          </p>
-        </div>
-
-        {/* Filter & Search Bar */}
-        <div className="flex flex-col md:flex-row gap-6 justify-between items-center mb-16 pb-4 border-b border-zinc-200/50">
-          {/* Category Tabs (Minimalist text underline tabs) */}
-          <div className="flex flex-wrap gap-x-6 gap-y-2 justify-start w-full md:w-auto">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                className={`pb-3 text-xs font-bold uppercase tracking-wider transition-all duration-300 border-b-2 -mb-[18px] ${
-                  selectedCategory === cat
-                    ? "border-charcoal-dark text-charcoal-dark"
-                    : "border-transparent text-charcoal-dark/45 hover:text-charcoal-dark"
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
+    <section ref={ref} id="products" className="py-20 lg:py-28 bg-white">
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+        <div className="prod-head flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+          <div>
+            <span className="inline-flex text-[11px] font-bold uppercase tracking-[0.18em] text-wood-primary bg-parchment border border-warm-beige rounded-full px-3 py-1">Katalog Produk</span>
+            <h2 className="mt-4 font-serif text-[clamp(1.9rem,4vw,3rem)] font-light tracking-[-0.03em] leading-[1.05] text-charcoal-dark">Karya pilihan dari<br />workshop kami.</h2>
+            <p className="mt-3 max-w-[52ch] text-sm leading-relaxed text-charcoal-dark/60 font-light">Jelajahi portofolio standar. Kustom ukuran, kayu, warna finishing sesuai keinginan Anda.</p>
           </div>
-
-          {/* Search Box (Minimal bottom border) */}
-          <div className="relative w-full md:w-72 mt-4 md:mt-0">
-            <input
-              type="text"
-              placeholder="Cari nama produk..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-4 py-2 border-b border-zinc-300 bg-transparent text-xs focus:outline-none focus:border-charcoal-dark transition-all font-light"
-            />
-            <Search className="w-4 h-4 absolute left-1 top-1/2 -translate-y-1/2 text-charcoal-dark/45" />
+          <div className="relative w-full lg:w-[320px] shrink-0">
+            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-charcoal-dark/40" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari nama produk..." className="w-full pl-10 pr-4 py-3 rounded-full border border-warm-beige bg-cream-bg text-sm focus:outline-none focus:border-wood-primary focus:bg-white transition-colors" />
           </div>
         </div>
 
-        {/* Products Grid */}
-        {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
-            {filteredProducts.map((product) => (
-              <motion.div
-                key={product.id}
-                layout
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.5 }}
-                className="group flex flex-col h-full"
-              >
-                {/* Image Section - sharp corners, thin border */}
-                <div className="relative aspect-[4/3] w-full bg-zinc-100 overflow-hidden border border-zinc-200/50 mb-5">
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 30vw"
-                    className="object-cover transition-transform duration-700 group-hover:scale-103"
-                  />
-                  <div className="absolute top-3 left-3 bg-zinc-950/80 text-white text-[9px] font-bold uppercase tracking-wider px-2.5 py-1">
-                    {product.category}
-                  </div>
-                </div>
+        <div className="flex flex-wrap gap-2 mb-8">
+          {cats.map((c) => (
+            <button key={c} onClick={() => setCat(c)} className={`px-4 py-2 rounded-full text-xs font-bold tracking-wide border transition-colors ${cat === c ? "bg-charcoal-dark text-white border-charcoal-dark" : "bg-white text-charcoal-dark/70 border-warm-beige hover:border-charcoal-dark/30 hover:text-charcoal-dark"}`}>{c}</button>
+          ))}
+        </div>
 
-                {/* Details Section */}
-                <div className="flex flex-col flex-grow">
-                  <div className="flex justify-between items-start mb-2">
-                    <h3 className="font-serif text-lg font-semibold text-charcoal-dark group-hover:text-wood-primary transition-colors duration-300">
-                      {product.name}
-                    </h3>
-                  </div>
-                  <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-3">
-                    {product.wood}
-                  </p>
-                  <p className="text-zinc-550 text-xs font-light leading-relaxed mb-6 line-clamp-2">
-                    {product.desc}
-                  </p>
-
-                  {/* CTA (Fine layout link) */}
-                  <div className="mt-auto flex items-center justify-end pt-4 border-t border-zinc-200/60">
-                    <button
-                      onClick={() => setSelectedProduct(product)}
-                      className="text-xs uppercase tracking-widest font-bold text-charcoal-dark hover:text-wood-primary border-b border-charcoal-dark/30 hover:border-wood-primary pb-0.5 transition-all duration-300"
-                      aria-label="Detail Produk"
-                      suppressHydrationWarning
-                    >
-                      Detail &rarr;
-                    </button>
-                  </div>
+        {filtered.length ? (
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+            {filtered.map((p) => (
+              <div key={p.id} className="group flex flex-col rounded-[20px] overflow-hidden bg-white border border-warm-beige hover:border-charcoal-dark/15 hover:shadow-[0_12px_32px_rgba(23,20,18,0.08)] transition-all">
+                <div className="relative aspect-[4/3] overflow-hidden bg-zinc-100">
+                  <Image src={p.image} alt={p.name} fill sizes="(max-width: 768px) 100vw, 25vw" className="object-cover group-hover:scale-[1.04] transition-transform duration-700" />
+                  <span className="absolute top-3 left-3 text-[10px] font-bold tracking-widest uppercase bg-white/90 backdrop-blur px-2.5 py-1 rounded-full border border-warm-beige">{p.category}</span>
                 </div>
-              </motion.div>
+                <div className="p-4 flex flex-col flex-1">
+                  <h3 className="font-serif text-[15px] font-semibold leading-tight text-charcoal-dark group-hover:text-wood-primary transition-colors">{p.name}</h3>
+                  <div className="text-[11px] tracking-wide font-semibold text-charcoal-dark/40 mt-1">{p.wood}</div>
+                  <p className="mt-2 text-[13px] leading-relaxed text-charcoal-dark/60 line-clamp-2">{p.desc}</p>
+                  <button onClick={() => setSelected(p)} className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-wood-primary hover:text-wood-dark">Detail <ArrowUpRight className="w-3.5 h-3.5" /></button>
+                </div>
+              </div>
             ))}
           </div>
         ) : (
-          <div className="text-center py-24 border border-dashed border-zinc-300">
-            <p className="text-zinc-550 text-sm font-light">
-              Produk yang Anda cari tidak ditemukan. Coba kata kunci lain.
-            </p>
-          </div>
+          <div className="text-center py-16 rounded-2xl border border-dashed border-warm-beige bg-cream-bg text-sm text-charcoal-dark/60">Tidak ditemukan. Coba kata kunci lain.</div>
         )}
       </div>
 
-      {/* Product Detail Modal */}
-      <AnimatePresence>
-        {selectedProduct && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            {/* Modal Overlay */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setSelectedProduct(null)}
-              className="absolute inset-0 bg-black/50 backdrop-blur-sm"
-            />
-
-            {/* Modal Box (Sharp corners, elegant look) */}
-            <motion.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 15 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-4xl bg-[#ffffff] overflow-hidden shadow-2xl z-10 border border-zinc-200 max-h-[90vh] flex flex-col md:flex-row rounded-none"
-            >
-              {/* Close Button */}
-              <button
-                onClick={() => setSelectedProduct(null)}
-                className="absolute top-4 right-4 z-20 p-2 bg-black/60 hover:bg-black text-white transition-all rounded-none"
-                aria-label="Close modal"
-                suppressHydrationWarning
-              >
-                <X className="w-4 h-4" />
-              </button>
-
-              {/* Product Visual */}
-              <div className="relative h-64 md:h-auto md:w-1/2 bg-zinc-950 flex-shrink-0">
-                <Image
-                  src={selectedProduct.image}
-                  alt={selectedProduct.name}
-                  fill
-                  sizes="(max-w-768px) 100vw, 50vw"
-                  className="object-cover"
-                />
+      {selected && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div onClick={() => setSelected(null)} className="absolute inset-0 bg-charcoal-dark/50 backdrop-blur-sm" />
+          <div className="prod-modal relative w-full max-w-[880px] max-h-[90vh] overflow-hidden rounded-[24px] bg-white shadow-2xl flex flex-col md:flex-row">
+            <button onClick={() => setSelected(null)} className="absolute top-3 right-3 z-10 w-9 h-9 grid place-items-center rounded-full bg-charcoal-dark text-white hover:bg-black transition-colors" aria-label="Tutup"><X className="w-4 h-4" /></button>
+            <div className="relative h-[220px] md:h-auto md:w-[46%] shrink-0 bg-zinc-100">
+              <Image src={selected.image} alt={selected.name} fill className="object-cover" sizes="50vw" />
+            </div>
+            <div className="p-6 md:p-7 flex flex-col overflow-auto flex-1">
+              <span className="text-[10px] font-bold tracking-widest uppercase text-wood-primary">{selected.category}</span>
+              <h3 className="mt-1 font-serif text-xl font-bold tracking-tight text-charcoal-dark">{selected.name}</h3>
+              <div className="text-xs font-semibold tracking-wide text-charcoal-dark/40 mt-1">{selected.wood}</div>
+              <p className="mt-3 text-sm leading-relaxed text-charcoal-dark/65">{selected.desc}</p>
+              <div className="mt-5 grid grid-cols-2 gap-3 text-xs">
+                <div className="rounded-xl bg-cream-bg border border-warm-beige px-3 py-2.5"><div className="text-[10px] tracking-widest uppercase font-bold text-charcoal-dark/40">Finishing</div><div className="font-semibold text-charcoal-dark mt-0.5">{selected.finishing}</div></div>
+                <div className="rounded-xl bg-cream-bg border border-warm-beige px-3 py-2.5"><div className="text-[10px] tracking-widest uppercase font-bold text-charcoal-dark/40">Dimensi</div><div className="font-semibold text-charcoal-dark mt-0.5">{selected.size}</div></div>
               </div>
-
-              {/* Product Info */}
-              <div className="p-8 md:p-10 flex flex-col justify-between overflow-y-auto md:w-1/2">
-                <div>
-                  <span className="inline-block text-[9px] font-bold uppercase tracking-widest text-wood-primary mb-3">
-                    {selectedProduct.category}
-                  </span>
-                  
-                  <h3 className="font-serif text-2xl font-bold text-charcoal-dark mb-2">
-                    {selectedProduct.name}
-                  </h3>
-                  
-                  <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-widest mb-6">
-                    {selectedProduct.wood}
-                  </p>
-                  
-                  <p className="text-zinc-650 text-xs font-light leading-relaxed mb-6">
-                    {selectedProduct.desc}
-                  </p>
-
-                  {/* Specifications (Minimalist Table style instead of colored blocks) */}
-                  <div className="space-y-3 mb-8 text-xs border-t border-b border-zinc-250 py-4">
-                    <div className="flex justify-between">
-                      <span className="text-zinc-400">Finishing:</span>
-                      <span className="font-medium text-charcoal-dark">
-                        {selectedProduct.finishing}
-                      </span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-zinc-400">Dimensi:</span>
-                      <span className="font-medium text-charcoal-dark">
-                        {selectedProduct.size}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Key Features List */}
-                  <h4 className="text-[10px] uppercase tracking-wider font-bold text-charcoal-dark mb-3">
-                    Detail Konstruksi:
-                  </h4>
-                  <ul className="space-y-2 mb-8">
-                    {selectedProduct.features.map((feat, idx) => (
-                      <li key={idx} className="flex items-start gap-2 text-xs text-zinc-600 font-light">
-                        <Check className="w-3.5 h-3.5 text-wood-primary flex-shrink-0 mt-0.5" />
-                        <span>{feat}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                {/* WhatsApp Call to action (Sharp borders) */}
-                <a
-                  href={`https://wa.me/6285879173751?text=Halo%20Saerah%20Meubel%2C%20saya%20ingin%20bertanya%20detail%20mengenai%20produk%20*${encodeURIComponent(
-                    selectedProduct.name
-                  )}*`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center gap-3 w-full py-4 bg-zinc-950 hover:bg-zinc-800 text-white text-xs uppercase tracking-widest font-bold transition-all duration-300"
-                >
-                  <ShoppingBag className="w-4 h-4" />
-                  <span>Tanyakan Detail / Pesan</span>
-                </a>
-              </div>
-            </motion.div>
+              <ul className="mt-5 space-y-2">
+                {selected.features.map((f) => (<li key={f} className="flex gap-2 text-sm text-charcoal-dark/75"><Check className="w-4 h-4 text-wood-primary mt-0.5 shrink-0" />{f}</li>))}
+              </ul>
+              <a href={`https://wa.me/6285879173751?text=${encodeURIComponent(`Halo Saerah Meubel, saya ingin tanya detail ${selected.name}`)}`} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-wood-primary hover:bg-wood-dark text-white text-sm font-bold transition-colors"><ShoppingBag className="w-4 h-4" /> Tanyakan / Pesan</a>
+            </div>
           </div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </section>
   );
 }

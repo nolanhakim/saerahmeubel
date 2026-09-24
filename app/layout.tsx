@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { SmoothScroll } from "./components/SmoothScroll";
 
 const cormorantGaramond = Cormorant_Garamond({
   variable: "--font-serif",
@@ -12,6 +13,11 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-sans",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
+});
+const jetMono = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500"],
 });
 
 export const metadata: Metadata = {
@@ -51,10 +57,10 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable} h-full antialiased`}
+      className={`${cormorantGaramond.variable} ${plusJakartaSans.variable} ${jetMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
-      <body className="min-h-full flex flex-col bg-cream-bg text-charcoal-dark">{children}</body>
+      <body className="min-h-full flex flex-col bg-cream-bg text-charcoal-dark"><SmoothScroll>{children}</SmoothScroll></body>
     </html>
   );
 }

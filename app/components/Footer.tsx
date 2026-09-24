@@ -1,153 +1,63 @@
 "use client";
-
-import { Instagram, Facebook, Youtube, ArrowUp } from "lucide-react";
+import { ArrowUp, MapPin, Phone, Mail } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export default function Footer() {
-  const [showScroll, setShowScroll] = useState(false);
-
+  const [show, setShow] = useState(false);
   useEffect(() => {
-    const checkScrollTop = () => {
-      if (!showScroll && window.scrollY > 400) {
-        setShowScroll(true);
-      } else if (showScroll && window.scrollY <= 400) {
-        setShowScroll(false);
-      }
-    };
-    window.addEventListener("scroll", checkScrollTop);
-    return () => window.removeEventListener("scroll", checkScrollTop);
-  }, [showScroll]);
-
-  const scrollTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
+    const onScroll = () => setShow(window.scrollY > 500);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   return (
-    <footer className="relative bg-zinc-950 text-zinc-400 pt-16 pb-8 border-t border-zinc-900 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          {/* Brand Column */}
-          <div className="flex flex-col gap-4">
-            <a href="#home" className="flex flex-col">
-              <span className="font-serif text-3xl font-bold tracking-wider text-amber-gold">
-                SAERAH
-              </span>
-              <span className="text-[10px] uppercase tracking-[0.25em] text-zinc-400 -mt-1 font-semibold">
-                Mebel Pilihan
-              </span>
-            </a>
-            <p className="text-sm text-zinc-500 leading-relaxed font-light mt-2">
-              Produsen furnitur kayu jati dan mahoni kualitas ekspor, melayani
-              pembuatan custom berkontruksi kokoh khas pengrajin handal.
-            </p>
-          </div>
-
-          {/* Quick Links */}
+    <footer className="bg-charcoal-dark text-zinc-300">
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10 pt-14 pb-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
           <div>
-            <h4 className="font-serif text-lg font-bold text-zinc-150 mb-6 tracking-wide">
-              Navigasi Cepat
-            </h4>
-            <ul className="space-y-3.5 text-sm font-medium">
-              <li>
-                <a href="#home" className="hover:text-amber-gold transition-colors">
-                  Beranda
-                </a>
-              </li>
-              <li>
-                <a href="#about" className="hover:text-amber-gold transition-colors">
-                  Tentang Kami
-                </a>
-              </li>
-              <li>
-                <a href="#collections" className="hover:text-amber-gold transition-colors">
-                  Koleksi Ruang
-                </a>
-              </li>
-              <li>
-                <a href="#products" className="hover:text-amber-gold transition-colors">
-                  Katalog Produk
-                </a>
-              </li>
-              <li>
-                <a href="#why-choose-us" className="hover:text-amber-gold transition-colors">
-                  Keunggulan Kami
-                </a>
-              </li>
+            <div className="font-serif text-2xl font-bold tracking-widest text-amber-gold">SAERAH</div>
+            <div className="text-[10px] tracking-[0.28em] uppercase text-white/40 font-semibold -mt-1">Mebel Pilihan</div>
+            <p className="mt-4 text-sm leading-relaxed text-white/60 font-light">Produsen furnitur kayu jati & mahoni kualitas ekspor. Konstruksi kokoh khas pengrajin handal Jepara.</p>
+            <div className="mt-5 flex flex-col gap-2 text-sm text-white/70">
+              <span className="inline-flex items-center gap-2"><MapPin className="w-4 h-4 text-amber-gold" /> Sukoharjo, Jawa Tengah</span>
+              <span className="inline-flex items-center gap-2"><Phone className="w-4 h-4 text-amber-gold" /> +62 858-7917-3751</span>
+            </div>
+          </div>
+          <div>
+            <div className="text-sm font-bold tracking-wide text-white">Navigasi</div>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/60">
+              <li><a href="#home" className="hover:text-amber-gold transition-colors">Beranda</a></li>
+              <li><a href="#about" className="hover:text-amber-gold transition-colors">Tentang Kami</a></li>
+              <li><a href="#collections" className="hover:text-amber-gold transition-colors">Koleksi Ruang</a></li>
+              <li><a href="#products" className="hover:text-amber-gold transition-colors">Katalog Produk</a></li>
+              <li><a href="#contact" className="hover:text-amber-gold transition-colors">Kontak</a></li>
             </ul>
           </div>
-
-          {/* Catalog Categories */}
           <div>
-            <h4 className="font-serif text-lg font-bold text-zinc-150 mb-6 tracking-wide">
-              Kategori Furnitur
-            </h4>
-            <ul className="space-y-3.5 text-sm font-light">
-              <li>
-                <a href="#products" className="hover:text-amber-gold transition-colors">
-                  Ruang Tamu & Sofa
-                </a>
-              </li>
-              <li>
-                <a href="#products" className="hover:text-amber-gold transition-colors">
-                  Set Meja Makan Solid
-                </a>
-              </li>
-              <li>
-                <a href="#products" className="hover:text-amber-gold transition-colors">
-                  Tempat Tidur & Nakas
-                </a>
-              </li>
-              <li>
-                <a href="#products" className="hover:text-amber-gold transition-colors">
-                  Sideboard, Buffet & Credenza
-                </a>
-              </li>
-              <li>
-                <a href="#contact" className="hover:text-amber-gold transition-colors">
-                  Pemesanan Desain Kustom
-                </a>
-              </li>
+            <div className="text-sm font-bold tracking-wide text-white">Kategori</div>
+            <ul className="mt-4 space-y-2.5 text-sm text-white/60">
+              <li><a href="#products" className="hover:text-amber-gold transition-colors">Ruang Tamu & Sofa</a></li>
+              <li><a href="#products" className="hover:text-amber-gold transition-colors">Set Meja Makan Solid</a></li>
+              <li><a href="#products" className="hover:text-amber-gold transition-colors">Lemari & Kabinet</a></li>
+              <li><a href="#products" className="hover:text-amber-gold transition-colors">Meja Konsol & Rak</a></li>
+              <li><a href="#contact" className="hover:text-amber-gold transition-colors">Kustom Bespoke</a></li>
             </ul>
           </div>
-
-          {/* Office hours & legal */}
           <div>
-            <h4 className="font-serif text-lg font-bold text-zinc-150 mb-6 tracking-wide">
-              Jam Pelayanan
-            </h4>
-            <ul className="space-y-4 text-sm font-light">
-              <li className="leading-relaxed">
-                <span className="block font-semibold text-zinc-400">Setiap Hari</span>
-                <span className="text-zinc-500">08:00 - 17:00 WIB</span>
-              </li>
-            </ul>
+            <div className="text-sm font-bold tracking-wide text-white">Jam Pelayanan</div>
+            <div className="mt-4 rounded-2xl bg-white/[0.06] border border-white/10 p-4">
+              <div className="text-sm font-semibold text-white">Setiap Hari</div>
+              <div className="text-sm text-white/60">08:00–17:00 WIB</div>
+              <a href="https://wa.me/6285879173751" target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex w-full items-center justify-center rounded-full bg-amber-gold hover:bg-[#b87a45] text-white text-sm font-bold py-2.5 transition-colors">Chat WhatsApp</a>
+            </div>
           </div>
         </div>
-
-        {/* Bottom Line */}
-        <div className="border-t border-zinc-900 pt-8 mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-650">
-          <p>&copy; {new Date().getFullYear()} Saerah Meubel. Hak Cipta Dilindungi.</p>
-          <div className="flex gap-6">
-            <a href="#privacy" className="hover:underline">
-              Kebijakan Privasi
-            </a>
-            <a href="#terms" className="hover:underline">
-              Syarat & Ketentuan
-            </a>
-          </div>
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/40">
+          <span>© {new Date().getFullYear()} Saerah Meubel. Hak Cipta Dilindungi.</span>
+          <span className="inline-flex items-center gap-1"><Mail className="w-3 h-3" /> saerahmeubel · Sukoharjo</span>
         </div>
       </div>
-
-      {/* Scroll to Top Button */}
-      {showScroll && (
-        <button
-          onClick={scrollTop}
-          className="fixed bottom-6 right-6 z-40 p-3 bg-wood-primary hover:bg-wood-dark text-white rounded-full shadow-lg transition-all duration-300 hover:-translate-y-1 hover:scale-105"
-          aria-label="Scroll to top"
-          suppressHydrationWarning
-        >
-          <ArrowUp className="w-5 h-5" />
-        </button>
+      {show && (
+        <button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="fixed bottom-6 right-6 z-40 w-11 h-11 grid place-items-center rounded-full bg-wood-primary hover:bg-wood-dark text-white shadow-lg transition-colors" aria-label="Ke atas"><ArrowUp className="w-5 h-5" /></button>
       )}
     </footer>
   );

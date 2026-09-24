@@ -1,106 +1,52 @@
 "use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { useRef } from "react";
 import { ArrowUpRight } from "lucide-react";
+import { gsap, useGSAP } from "../lib/gsap";
 
 const collections = [
-  {
-    title: "Ruang Tamu & Keluarga",
-    desc: "Set kursi tamu ukir jati klasik dan bangku teras nyaman untuk kehangatan berkumpul keluarga.",
-    image: "/kursi.jpeg",
-    link: "#products",
-    badge: "Living Room",
-  },
-  {
-    title: "Lemari & Kabinet Pajangan",
-    desc: "Lemari pakaian jati ukir bambu dan kabinet minimalis klasik untuk penyimpanan elegan.",
-    image: "/lemari.jpeg",
-    link: "#products",
-    badge: "Wardrobe & Cabinet",
-  },
-  {
-    title: "Meja Konsol & Kerja",
-    desc: "Meja konsol serbaguna dan meja kerja minimalis dari kayu jati solid pilihan untuk ruang fungsional.",
-    image: "/meja.jpeg",
-    link: "#products",
-    badge: "Tables & Desks",
-  },
-  {
-    title: "Kustom & Kursi Stool",
-    desc: "Kursi sekolah, rak sudut, dan dingklik kayu kustom berkualitas tinggi untuk kebutuhan personal maupun instansi.",
-    image: "/kustom.jpeg",
-    link: "#products",
-    badge: "Bespoke & School",
-  },
+  { title: "Ruang Tamu & Keluarga", desc: "Kursi tamu ukir jati klasik dan bangku teras nyaman untuk kehangatan berkumpul.", image: "/kursi.jpeg", badge: "Living" },
+  { title: "Lemari & Kabinet Pajangan", desc: "Lemari ukir bambu dan kabinet minimalis untuk penyimpanan elegan.", image: "/lemari.jpeg", badge: "Wardrobe" },
+  { title: "Meja Konsol & Kerja", desc: "Konsol serbaguna dan meja kerja minimalis dari jati solid.", image: "/meja.jpeg", badge: "Tables" },
+  { title: "Kustom & Kursi Stool", desc: "Kursi sekolah, rak sudut, dan dingklik kustom untuk personal & instansi.", image: "/kustom.jpeg", badge: "Bespoke" },
 ];
 
 export default function Collections() {
+  const ref = useRef<HTMLElement>(null);
+  useGSAP(() => {
+    const mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(".coll-head > *", { y: 16, autoAlpha: 0, duration: 0.6, stagger: 0.08, ease: "power2.out", scrollTrigger: { trigger: ref.current, start: "top 80%" } });
+      gsap.from(".coll-card", { y: 22, autoAlpha: 0, duration: 0.6, stagger: 0.08, ease: "power2.out", scrollTrigger: { trigger: ".coll-grid", start: "top 82%" } });
+    });
+    return () => mm.revert();
+  }, { scope: ref });
+
   return (
-    <section id="collections" className="py-28 bg-cream-bg border-t border-b border-warm-beige/30">
-      <div className="max-w-7xl mx-auto px-6 md:px-12">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-20">
-          <div className="max-w-xl">
-            <span className="text-xs font-bold uppercase tracking-[0.25em] text-wood-primary mb-4 block">
-              Inspirasi Ruang
-            </span>
-            <h2 className="font-serif text-3xl md:text-4xl lg:text-5.5xl font-light tracking-tight text-charcoal-dark leading-tight">
-              Koleksi Pilihan untuk <br />
-              Setiap Sudut Hunian.
-            </h2>
+    <section ref={ref} id="collections" className="py-20 lg:py-28 bg-cream-bg border-y border-warm-beige/70">
+      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
+        <div className="coll-head flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <span className="inline-flex text-[11px] font-bold uppercase tracking-[0.18em] text-wood-primary bg-white border border-warm-beige rounded-full px-3 py-1">Inspirasi Ruang</span>
+            <h2 className="mt-4 font-serif text-[clamp(1.9rem,4vw,3rem)] font-light tracking-[-0.03em] leading-[1.05] text-charcoal-dark">Koleksi pilihan untuk<br />setiap sudut hunian.</h2>
           </div>
-          <p className="text-zinc-550 max-w-sm mt-6 md:mt-0 leading-relaxed font-light text-sm">
-            Setiap koleksi dirancang secara tematik untuk menciptakan harmoni visual,
-            kenyamanan maksimal, dan ketahanan jangka panjang.
-          </p>
+          <p className="max-w-[36ch] text-sm leading-relaxed text-charcoal-dark/60 font-light">Dirancang tematik untuk harmoni visual, kenyamanan maksimal, dan ketahanan jangka panjang.</p>
         </div>
 
-        {/* Collections Grid (Editorial Layout: Text Below Image) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-16">
-          {collections.map((item, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.8, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
-              className="group flex flex-col"
-            >
-              {/* Image Box - no rounded borders, thin boundary */}
-              <div className="relative aspect-[16/10] overflow-hidden bg-zinc-100 border border-zinc-200/50 mb-6">
-                <Image
-                  src={item.image}
-                  alt={item.title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 45vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-103"
-                />
+        <div className="coll-grid grid md:grid-cols-2 gap-6 lg:gap-7">
+          {collections.map((item) => (
+            <a key={item.title} href="#products" className="coll-card group relative overflow-hidden rounded-[22px] bg-white border border-warm-beige shadow-[0_8px_24px_rgba(23,20,18,0.06)] hover:shadow-[0_16px_40px_rgba(23,20,18,0.10)] transition-shadow">
+              <div className="relative aspect-[16/10] overflow-hidden">
+                <Image src={item.image} alt={item.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" />
+                <span className="absolute top-3 left-3 text-[10px] font-bold tracking-widest uppercase bg-white/90 backdrop-blur px-2.5 py-1 rounded-full border border-warm-beige">{item.badge}</span>
+                <span className="absolute top-3 right-3 w-8 h-8 grid place-items-center rounded-full bg-white text-charcoal-dark shadow group-hover:bg-wood-primary group-hover:text-white transition-colors"><ArrowUpRight className="w-4 h-4" /></span>
               </div>
-
-              {/* Details (Clean Typography below image) */}
-              <div className="flex flex-col items-start">
-                <span className="text-[10px] uppercase font-bold tracking-[0.2em] text-wood-primary/75 mb-2">
-                  {item.badge}
-                </span>
-                
-                <h3 className="font-serif text-xl font-semibold text-charcoal-dark mb-2 flex items-center gap-1.5 group-hover:text-wood-primary transition-colors duration-300">
-                  {item.title}
-                  <ArrowUpRight className="w-4 h-4 opacity-0 -translate-y-1 translate-x-1 group-hover:opacity-100 group-hover:translate-y-0 group-hover:translate-x-0 transition-all duration-300" />
-                </h3>
-                
-                <p className="text-zinc-600 text-sm font-light leading-relaxed mb-4 max-w-xl">
-                  {item.desc}
-                </p>
-                
-                <a
-                  href={item.link}
-                  className="text-xs uppercase tracking-widest font-bold text-charcoal-dark/75 hover:text-wood-primary border-b border-charcoal-dark/30 hover:border-wood-primary pb-1 transition-all duration-300"
-                >
-                  Jelajahi Seri
-                </a>
+              <div className="p-5 lg:p-6">
+                <h3 className="font-serif text-[18px] font-semibold tracking-tight text-charcoal-dark group-hover:text-wood-primary transition-colors">{item.title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-charcoal-dark/60 font-light">{item.desc}</p>
+                <span className="mt-4 inline-flex text-xs font-bold tracking-widest uppercase text-charcoal-dark/70 group-hover:text-wood-primary border-b border-charcoal-dark/20 group-hover:border-wood-primary pb-0.5 transition-colors">Jelajahi Seri →</span>
               </div>
-            </motion.div>
+            </a>
           ))}
         </div>
       </div>

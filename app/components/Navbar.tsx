@@ -1,12 +1,11 @@
 "use client";
+import { useState, useRef, useEffect } from "react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import { gsap, useGSAP, ScrollTrigger } from "../lib/gsap";
 
-import { useState, useEffect } from "react";
-import { Menu, X, PhoneCall } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
-
-const navLinks = [
+const links = [
   { name: "Beranda", href: "#home" },
-  { name: "Tentang Kami", href: "#about" },
+  { name: "Tentang", href: "#about" },
   { name: "Koleksi", href: "#collections" },
   { name: "Produk", href: "#products" },
   { name: "Keunggulan", href: "#why-choose-us" },
@@ -14,145 +13,88 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const drawerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 20) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const el = headerRef.current;
+    if (!el) return;
+    const st = ScrollTrigger.create({
+      start: 20,
+      end: 99999,
+      onUpdate: (s) => {
+        if (s.scroll() > 20) {
+          el.classList.add("bg-cream-bg/92", "backdrop-blur-xl", "shadow-[0_1px_24px_rgba(23,20,18,0.08)]", "border-b", "border-warm-beige");
+          el.classList.remove("bg-transparent", "py-6");
+          el.classList.add("py-3");
+        } else {
+          el.classList.remove("bg-cream-bg/92", "backdrop-blur-xl", "shadow-[0_1px_24px_rgba(23,20,18,0.08)]", "border-b", "border-warm-beige", "py-3");
+          el.classList.add("bg-transparent", "py-6");
+        }
+      },
+    });
+    return () => st.kill();
   }, []);
+
+  useGSAP(() => {
+    if (!drawerRef.current) return;
+    if (open) {
+      gsap.fromTo(drawerRef.current, { xPercent: 100 }, { xPercent: 0, duration: 0.55, ease: "power3.out", overwrite: true });
+      gsap.fromTo(".nav-drawer-link", { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.4, stagger: 0.04, delay: 0.12, ease: "power2.out" });
+    }
+  }, { dependencies: [open] });
+
+  useEffect(() => {
+    if (open) document.body.style.overflow = "hidden";
+    else document.body.style.overflow = "";
+    return () => { document.body.style.overflow = ""; };
+  }, [open]);
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-30 transition-all duration-300 ${scrolled
-          ? "bg-cream-bg/85 backdrop-blur-md shadow-sm border-b border-warm-beige/20 py-3"
-          : "bg-transparent py-5"
-          }`}
-      >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
-          {/* Logo */}
-          <a
-            href="#home"
-            className={`flex flex-col transition-opacity duration-300 ${
-              isOpen ? "opacity-0 pointer-events-none" : "opacity-100"
-            }`}
-          >
-            <span className="font-serif text-2xl font-bold tracking-wider text-wood-primary">
-              SAERAH
-            </span>
-            <span className="text-[10px] uppercase tracking-[0.25em] text-charcoal-dark/60 -mt-1 font-semibold">
-              Mebel Pilihan
-            </span>
+      <header ref={headerRef} className="fixed inset-x-0 top-0 z-30 bg-transparent py-6 transition-[background,box-shadow,padding] duration-300">
+        <div className="max-w-[1280px] mx-auto px-6 md:px-10 flex items-center justify-between gap-6">
+          <a href="#home" className="flex flex-col shrink-0">
+            <span className="font-serif text-[1.7rem] font-bold tracking-[0.08em] text-wood-primary leading-none">SAERAH</span>
+            <span className="text-[9px] tracking-[0.32em] text-charcoal-dark/55 font-semibold -mt-0.5">MEBEL PILIHAN · SUKOHARJO</span>
           </a>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-8">
-            {navLinks.map((link) => (
-              <a
-                key={link.name}
-                href={link.href}
-                className="text-sm font-medium tracking-wide text-charcoal-dark/80 hover:text-wood-primary transition-colors duration-200"
-              >
-                {link.name}
+          <nav className="hidden lg:flex items-center gap-1 bg-white/80 backdrop-blur rounded-full p-1 border border-warm-beige shadow-sm">
+            {links.map((l) => (
+              <a key={l.name} href={l.href} className="px-4 py-1.5 text-[13px] font-medium tracking-wide text-charcoal-dark/75 hover:text-wood-primary rounded-full hover:bg-parchment transition-colors">
+                {l.name}
               </a>
             ))}
           </nav>
-
-          {/* CTA Button */}
-          <div className="hidden md:flex items-center">
-            <a
-              href="https://wa.me/6285879173751?text=Halo%20Saerah%20Meubel%2C%20saya%20tertarik%20dengan%20katalog%20furnitur%20Anda."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-2.5 bg-wood-primary hover:bg-wood-dark text-white text-sm font-semibold rounded-full shadow-md transition-all duration-300 hover:-translate-y-0.5"
-            >
-              <PhoneCall className="w-4 h-4" />
-              <span>WhatsApp</span>
+          <div className="hidden lg:flex items-center gap-3">
+            <a href="https://wa.me/6285879173751?text=Halo%20Saerah%20Meubel" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 pl-5 pr-1.5 py-1.5 bg-wood-primary hover:bg-wood-dark text-white text-[13px] font-semibold rounded-full transition-colors">
+              WhatsApp <span className="w-7 h-7 grid place-items-center bg-white text-wood-primary rounded-full"><ArrowUpRight className="w-3.5 h-3.5" /></span>
             </a>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setIsOpen(true)}
-            className="md:hidden p-2 text-charcoal-dark focus:outline-none"
-            aria-label="Open Menu"
-            suppressHydrationWarning
-          >
-            <Menu className="w-6 h-6" />
+          <button onClick={() => setOpen(true)} className="lg:hidden w-10 h-10 grid place-items-center rounded-full bg-white border border-warm-beige shadow-sm text-charcoal-dark" aria-label="Buka menu">
+            <Menu className="w-5 h-5" />
           </button>
         </div>
       </header>
 
-      {/* Mobile Sidebar */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, x: "100%" }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: "100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed inset-y-0 right-0 z-50 w-4/5 max-w-sm bg-cream-bg shadow-2xl p-8 flex flex-col md:hidden border-l border-warm-beige/35"
-          >
-            <div className="flex justify-between items-center mb-10 mt-4">
-              <div className="flex flex-col">
-                <span className="font-serif text-xl font-bold tracking-wider text-wood-primary">
-                  SAERAH
-                </span>
-                <span className="text-[9px] uppercase tracking-widest text-charcoal-dark/50">
-                  Mebel Pilihan
-                </span>
-              </div>
-              <button
-                onClick={() => setIsOpen(false)}
-                className="p-2 text-charcoal-dark focus:outline-none"
-                aria-label="Close Menu"
-              >
-                <X className="w-6 h-6" />
-              </button>
-            </div>
+      {open && <div onClick={() => setOpen(false)} className="fixed inset-0 z-40 bg-charcoal-dark/40 backdrop-blur-[2px] lg:hidden" />}
 
-            <nav className="flex flex-col gap-6 mb-10">
-              {navLinks.map((link) => (
-                <a
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-lg font-medium text-charcoal-dark hover:text-wood-primary transition-colors"
-                >
-                  {link.name}
-                </a>
-              ))}
-            </nav>
-
-            <a
-              href="https://wa.me/6285879173751?text=Halo%20Saerah%20Meubel%2C%20saya%20tertarik%20dengan%20katalog%20furnitur%20Anda."
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsOpen(false)}
-              className="flex items-center justify-center gap-2 w-full py-3.5 bg-wood-primary text-white font-semibold rounded-full shadow-md hover:bg-wood-dark transition-colors"
-            >
-              <PhoneCall className="w-4 h-4" />
-              <span>Hubungi WhatsApp</span>
+      <div ref={drawerRef} style={{ transform: open ? undefined : "translateX(100%)" }} className="fixed inset-y-0 right-0 z-50 w-[84%] max-w-[360px] bg-cream-bg flex flex-col lg:hidden will-change-transform" aria-hidden={!open}>
+        <div className="flex items-center justify-between px-7 pt-7 pb-6 border-b border-warm-beige">
+          <span className="font-serif text-xl font-bold tracking-widest text-wood-primary">SAERAH</span>
+          <button onClick={() => setOpen(false)} className="w-9 h-9 grid place-items-center rounded-full border border-warm-beige bg-white" aria-label="Tutup menu"><X className="w-4 h-4" /></button>
+        </div>
+        <nav className="flex flex-col px-7 pt-8 gap-1">
+          {links.map((l) => (
+            <a key={l.name} href={l.href} onClick={() => setOpen(false)} className="nav-drawer-link py-3 text-[15px] font-medium border-b border-warm-beige/60 last:border-0 flex items-center justify-between">
+              {l.name} <ArrowUpRight className="w-4 h-4 opacity-40" />
             </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Mobile Drawer Overlay */}
-      {isOpen && (
-        <div
-          onClick={() => setIsOpen(false)}
-          className="fixed inset-0 z-40 bg-black/30 backdrop-blur-sm md:hidden"
-        />
-      )}
+          ))}
+        </nav>
+        <div className="mt-auto p-7">
+          <a href="https://wa.me/6285879173751" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)} className="flex items-center justify-center gap-2 w-full py-4 bg-wood-primary text-white text-sm font-bold rounded-full">Hubungi WhatsApp <ArrowUpRight className="w-4 h-4" /></a>
+        </div>
+      </div>
     </>
   );
 }
