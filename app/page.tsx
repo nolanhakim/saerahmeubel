@@ -10,35 +10,17 @@ import Footer from "./components/Footer";
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-cream-bg dark:bg-zinc-950">
-      {/* Navigation */}
+    <div className="flex flex-col min-h-screen bg-alabaster text-espresso">
       <Navbar />
-
-      {/* Main Sections */}
-      <main className="flex-grow">
-        {/* Hero Section */}
+      <main id="main-content" className="flex-grow">
         <Hero />
-
-        {/* Story & Craftsmanship */}
         <About />
-
-        {/* Curated Collections */}
         <Collections />
-
-        {/* Interactive Products Showcase */}
         <Products />
-
-        {/* Key Features/USPs */}
         <WhyChooseUs />
-
-        {/* Customer Reviews */}
         <Testimonials />
-
-        {/* Address, Location, WhatsApp Forms */}
         <Contact />
       </main>
-
-      {/* Footer & Navigation quicklinks */}
       <Footer />
     </div>
   );

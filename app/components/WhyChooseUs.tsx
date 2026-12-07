@@ -4,45 +4,107 @@ import { ShieldCheck, Hammer, Palette, Truck } from "lucide-react";
 import { gsap, useGSAP } from "../lib/gsap";
 
 const features = [
-  { num: "01", title: "Bahan Kayu Pilihan", desc: "Jati & mahoni legal perhutani tua, kiln-dry menyeluruh.", Icon: ShieldCheck },
-  { num: "02", title: "Pengrajin Handal", desc: "Pemahat & tukang Jepara presisi tradisional turun-temurun.", Icon: Hammer },
-  { num: "03", title: "Desain Kustom Bebas", desc: "Ukuran, finishing satin/gloss/matte, material penunjang bebas.", Icon: Palette },
-  { num: "04", title: "Pengiriman Aman & Bergaransi", desc: "Palet kayu kokoh, logistik berpengalaman, ganti baru jika rusak.", Icon: Truck },
+  {
+    num: "01",
+    title: "Bahan Kayu Pilihan",
+    desc: "Kayu jati dan mahoni legal perhutani tua dengan pengeringan kiln-dry menyeluruh untuk mencegah susut atau melengkung.",
+    Icon: ShieldCheck,
+  },
+  {
+    num: "02",
+    title: "Pengrajin Handal",
+    desc: "Dikerjakan langsung oleh pemahat dan tukang kayu berpengalaman dengan teknik sambungan purus tradisional yang presisi.",
+    Icon: Hammer,
+  },
+  {
+    num: "03",
+    title: "Desain Kustom Bebas",
+    desc: "Ukuran, bentuk, hingga pilihan finishing satin, gloss, atau matte dapat disesuaikan dengan karakter interior hunian Anda.",
+    Icon: Palette,
+  },
+  {
+    num: "04",
+    title: "Pengiriman Aman & Bergaransi",
+    desc: "Pengemasan menggunakan palet kayu kokoh dan ekspedisi mebel berpengalaman, dengan jaminan perbaikan bila terjadi kendala kirim.",
+    Icon: Truck,
+  },
 ];
 
 export default function WhyChooseUs() {
   const ref = useRef<HTMLElement>(null);
-  useGSAP(() => {
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(".why-left > *", { y: 16, autoAlpha: 0, duration: 0.6, stagger: 0.07, ease: "power2.out", scrollTrigger: { trigger: ref.current, start: "top 80%" } });
-      gsap.from(".why-item", { y: 18, autoAlpha: 0, duration: 0.5, stagger: 0.07, ease: "power2.out", scrollTrigger: { trigger: ".why-list", start: "top 82%" } });
-    });
-    return () => mm.revert();
-  }, { scope: ref });
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".why-left > *", {
+          y: 14,
+          autoAlpha: 0,
+          duration: 0.55,
+          stagger: 0.06,
+          ease: "power2.out",
+          scrollTrigger: { trigger: ref.current, start: "top 80%" },
+        });
+        gsap.from(".why-item", {
+          y: 16,
+          autoAlpha: 0,
+          duration: 0.5,
+          stagger: 0.07,
+          ease: "power2.out",
+          scrollTrigger: { trigger: ".why-list", start: "top 82%" },
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: ref }
+  );
 
   return (
-    <section ref={ref} id="why-choose-us" className="py-20 lg:py-28 bg-cream-bg border-t border-warm-beige/70">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-12">
-          <div className="why-left lg:col-span-5">
-            <span className="inline-flex text-[11px] font-bold uppercase tracking-[0.18em] text-wood-primary bg-white border border-warm-beige rounded-full px-3 py-1">Keunggulan Kami</span>
-            <h2 className="mt-4 font-serif text-[clamp(1.9rem,4vw,3rem)] font-light tracking-[-0.03em] leading-[1.05] text-charcoal-dark">Menjaga nilai<br />di setiap <em className="font-semibold text-wood-primary">detail proses.</em></h2>
-            <p className="mt-4 text-sm leading-relaxed text-charcoal-dark/60 font-light max-w-[36ch]">Bukan sekadar furnitur — karya seni bernilai investasi jangka panjang untuk hunian Anda.</p>
-            <div className="mt-6 hidden lg:block h-px bg-warm-beige" />
-            <div className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-charcoal-dark/60">
-              <span className="w-2 h-2 rounded-full bg-wood-primary" /> Workshop Jepara · finishing premium
+    <section
+      ref={ref}
+      id="why-choose-us"
+      className="py-20 lg:py-28 bg-cream-bg border-b border-warm-beige"
+    >
+      <div className="max-w-[1320px] mx-auto px-6 md:px-10">
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="why-left lg:col-span-5 lg:sticky lg:top-28">
+            <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-wood-primary">
+              Standar Pertukangan
+            </p>
+            <h2 className="mt-3 font-serif text-[clamp(2rem,4vw,3.15rem)] font-normal tracking-[-0.02em] leading-[1.06] text-charcoal-dark">
+              Menjaga nilai di setiap detail proses
+            </h2>
+            <p className="mt-5 text-[15px] leading-[1.7] text-charcoal-dark/70 max-w-[40ch]">
+              Bukan sekadar perabot, melainkan investasi ruang yang tetap kokoh dan bernilai estetis dari tahun ke tahun.
+            </p>
+            <div className="mt-8 pt-6 border-t border-warm-beige flex items-center gap-3 font-mono text-xs text-charcoal-dark/60">
+              <span className="w-2 h-2 rounded-sm bg-wood-primary" />
+              Workshop Jepara &amp; Finishing Terkontrol
             </div>
           </div>
-          <div className="why-list lg:col-span-7 grid sm:grid-cols-2 gap-4">
+
+          <div className="why-list lg:col-span-7 border-t border-warm-beige">
             {features.map((f) => (
-              <div key={f.num} className="why-item group rounded-[20px] bg-white border border-warm-beige p-6 hover:shadow-[0_12px_32px_rgba(23,20,18,0.08)] hover:border-charcoal-dark/10 transition-all">
-                <div className="flex items-start justify-between gap-4">
-                  <span className="w-9 h-9 grid place-items-center rounded-full bg-parchment border border-warm-beige text-wood-primary"><f.Icon className="w-4 h-4" /></span>
-                  <span className="font-serif text-3xl font-light tracking-tight text-wood-primary/20 group-hover:text-wood-primary/30 transition-colors">{f.num}</span>
+              <div
+                key={f.num}
+                className="why-item group py-7 border-b border-warm-beige flex items-start gap-5 sm:gap-7"
+              >
+                <span className="font-mono text-xs text-wood-primary pt-1 tabular-nums shrink-0">
+                  {f.num}
+                </span>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center gap-3">
+                    <h3 className="font-serif text-xl sm:text-2xl font-medium tracking-tight text-charcoal-dark group-hover:text-wood-primary transition-colors">
+                      {f.title}
+                    </h3>
+                  </div>
+                  <p className="mt-2 text-sm leading-relaxed text-charcoal-dark/65 max-w-[54ch]">
+                    {f.desc}
+                  </p>
                 </div>
-                <h3 className="mt-4 font-serif text-[16px] font-bold tracking-tight text-charcoal-dark">{f.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-charcoal-dark/60">{f.desc}</p>
+                <span className="w-10 h-10 shrink-0 grid place-items-center rounded-md border border-warm-beige bg-alabaster text-wood-primary group-hover:bg-wood-primary group-hover:text-alabaster group-hover:border-wood-primary transition-colors">
+                  <f.Icon className="w-4 h-4" />
+                </span>
               </div>
             ))}
           </div>

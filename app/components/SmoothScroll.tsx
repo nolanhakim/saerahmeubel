@@ -9,7 +9,7 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
     return () => {};
   }, []);
   useEffect(() => {
-    const ticker = (time: number) => ScrollTrigger.update();
+    const ticker = () => ScrollTrigger.update();
     gsap.ticker.add(ticker);
     return () => gsap.ticker.remove(ticker);
   }, []);

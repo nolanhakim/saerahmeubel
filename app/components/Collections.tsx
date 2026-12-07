@@ -1,50 +1,123 @@
 "use client";
 import Image from "next/image";
 import { useRef } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { gsap, useGSAP } from "../lib/gsap";
 
 const collections = [
-  { title: "Ruang Tamu & Keluarga", desc: "Kursi tamu ukir jati klasik dan bangku teras nyaman untuk kehangatan berkumpul.", image: "/kursi.jpeg", badge: "Living" },
-  { title: "Lemari & Kabinet Pajangan", desc: "Lemari ukir bambu dan kabinet minimalis untuk penyimpanan elegan.", image: "/lemari.jpeg", badge: "Wardrobe" },
-  { title: "Meja Konsol & Kerja", desc: "Konsol serbaguna dan meja kerja minimalis dari jati solid.", image: "/meja.jpeg", badge: "Tables" },
-  { title: "Kustom & Kursi Stool", desc: "Kursi sekolah, rak sudut, dan dingklik kustom untuk personal & instansi.", image: "/kustom.jpeg", badge: "Bespoke" },
+  {
+    title: "Ruang Tamu & Keluarga",
+    desc: "Kursi tamu ukir jati klasik dan bangku teras panjang untuk kehangatan berkumpul.",
+    image: "/kursi.jpeg",
+    category: "Kursi & Sofa",
+    span: "lg:col-span-7",
+    aspect: "aspect-[16/10]",
+  },
+  {
+    title: "Lemari & Kabinet Pajangan",
+    desc: "Lemari ukir bambu dan kabinet minimalis dua pintu dengan sekat lapang.",
+    image: "/lemari.jpeg",
+    category: "Lemari & Kabinet",
+    span: "lg:col-span-5",
+    aspect: "aspect-[4/3] lg:aspect-[11/10]",
+  },
+  {
+    title: "Meja Konsol & Kerja",
+    desc: "Konsol serbaguna dan meja kerja minimalis dari kayu jati solid.",
+    image: "/meja.jpeg",
+    category: "Meja & Konsol",
+    span: "lg:col-span-5",
+    aspect: "aspect-[4/3] lg:aspect-[11/10]",
+  },
+  {
+    title: "Kustom & Kursi Stool",
+    desc: "Set meja belajar sekolah, rak sudut melengkung, dan dingklik kustom sesuai kebutuhan.",
+    image: "/kustom.jpeg",
+    category: "Kustom & Stool",
+    span: "lg:col-span-7",
+    aspect: "aspect-[16/10]",
+  },
 ];
 
 export default function Collections() {
   const ref = useRef<HTMLElement>(null);
-  useGSAP(() => {
-    const mm = gsap.matchMedia();
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(".coll-head > *", { y: 16, autoAlpha: 0, duration: 0.6, stagger: 0.08, ease: "power2.out", scrollTrigger: { trigger: ref.current, start: "top 80%" } });
-      gsap.from(".coll-card", { y: 22, autoAlpha: 0, duration: 0.6, stagger: 0.08, ease: "power2.out", scrollTrigger: { trigger: ".coll-grid", start: "top 82%" } });
-    });
-    return () => mm.revert();
-  }, { scope: ref });
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".coll-head > *", {
+          y: 16,
+          autoAlpha: 0,
+          duration: 0.55,
+          stagger: 0.08,
+          ease: "power2.out",
+          scrollTrigger: { trigger: ref.current, start: "top 80%" },
+        });
+        gsap.from(".coll-card", {
+          y: 20,
+          autoAlpha: 0,
+          duration: 0.6,
+          stagger: 0.08,
+          ease: "power2.out",
+          scrollTrigger: { trigger: ".coll-grid", start: "top 82%" },
+        });
+      });
+      return () => mm.revert();
+    },
+    { scope: ref }
+  );
+
+  const handleSelectCollection = (category: string) => {
+    window.dispatchEvent(new CustomEvent("saerah:select-category", { detail: category }));
+  };
 
   return (
-    <section ref={ref} id="collections" className="py-20 lg:py-28 bg-cream-bg border-y border-warm-beige/70">
-      <div className="max-w-[1280px] mx-auto px-6 md:px-10">
-        <div className="coll-head flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+    <section
+      ref={ref}
+      id="collections"
+      className="py-20 lg:py-28 bg-alabaster border-y border-hairline"
+    >
+      <div className="max-w-[1320px] mx-auto px-6 md:px-10">
+        <div className="coll-head flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <span className="inline-flex text-[11px] font-bold uppercase tracking-[0.18em] text-wood-primary bg-white border border-warm-beige rounded-full px-3 py-1">Inspirasi Ruang</span>
-            <h2 className="mt-4 font-serif text-[clamp(1.9rem,4vw,3rem)] font-light tracking-[-0.03em] leading-[1.05] text-charcoal-dark">Koleksi pilihan untuk<br />setiap sudut hunian.</h2>
+            <span className="text-xs font-semibold tracking-wide text-teak">Inspirasi Ruang</span>
+            <h2 className="mt-3 font-serif text-[clamp(2rem,3.8vw,3.15rem)] font-normal tracking-[-0.025em] leading-[1.08] text-espresso max-w-[18ch]">
+              Koleksi pilihan untuk setiap sudut hunian.
+            </h2>
           </div>
-          <p className="max-w-[36ch] text-sm leading-relaxed text-charcoal-dark/60 font-light">Dirancang tematik untuk harmoni visual, kenyamanan maksimal, dan ketahanan jangka panjang.</p>
+          <p className="max-w-[38ch] text-sm leading-relaxed text-umber">
+            Pilih kategori ruang untuk menyaring katalog di bawah sesuai kebutuhan furnitur Anda.
+          </p>
         </div>
 
-        <div className="coll-grid grid md:grid-cols-2 gap-6 lg:gap-7">
+        <div className="coll-grid grid lg:grid-cols-12 gap-7 lg:gap-8">
           {collections.map((item) => (
-            <a key={item.title} href="#products" className="coll-card group relative overflow-hidden rounded-[22px] bg-white border border-warm-beige shadow-[0_8px_24px_rgba(23,20,18,0.06)] hover:shadow-[0_16px_40px_rgba(23,20,18,0.10)] transition-shadow">
-              <div className="relative aspect-[16/10] overflow-hidden">
-                <Image src={item.image} alt={item.title} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out" />
-                <span className="absolute top-3 left-3 text-[10px] font-bold tracking-widest uppercase bg-white/90 backdrop-blur px-2.5 py-1 rounded-full border border-warm-beige">{item.badge}</span>
-                <span className="absolute top-3 right-3 w-8 h-8 grid place-items-center rounded-full bg-white text-charcoal-dark shadow group-hover:bg-wood-primary group-hover:text-white transition-colors"><ArrowUpRight className="w-4 h-4" /></span>
+            <a
+              key={item.title}
+              href="#products"
+              onClick={() => handleSelectCollection(item.category)}
+              className={`coll-card group flex flex-col ${item.span}`}
+            >
+              <div
+                className={`relative ${item.aspect} w-full overflow-hidden rounded-xl bg-sand border border-hairline`}
+              >
+                <Image
+                  src={item.image}
+                  alt={item.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 55vw"
+                  className="object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                />
               </div>
-              <div className="p-5 lg:p-6">
-                <h3 className="font-serif text-[18px] font-semibold tracking-tight text-charcoal-dark group-hover:text-wood-primary transition-colors">{item.title}</h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-charcoal-dark/60 font-light">{item.desc}</p>
-                <span className="mt-4 inline-flex text-xs font-bold tracking-widest uppercase text-charcoal-dark/70 group-hover:text-wood-primary border-b border-charcoal-dark/20 group-hover:border-wood-primary pb-0.5 transition-colors">Jelajahi Seri →</span>
+              <div className="mt-4 flex items-start justify-between gap-4">
+                <div>
+                  <h3 className="font-serif text-[21px] font-medium tracking-tight text-espresso group-hover:text-teak transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-sm leading-relaxed text-umber max-w-[46ch]">
+                    {item.desc}
+                  </p>
+                </div>
               </div>
             </a>
           ))}
